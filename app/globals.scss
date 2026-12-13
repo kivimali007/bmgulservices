@@ -5,24 +5,31 @@
 // RESET
 // ========================================
 
-* {
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
 html {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
   scroll-behavior: smooth;
 }
 
 body {
+  width: 100%;
+  max-width: 100%;
   font-family: var(--font-poppins), sans-serif;
   font-size: 16px;
   font-weight: $font-regular;
   line-height: 1.6;
   color: $color-text;
   background: $color-white;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 button,
@@ -44,6 +51,7 @@ a {
 img {
   display: block;
   max-width: 100%;
+  height: auto;
 }
 
 // ========================================
@@ -59,6 +67,7 @@ h6 {
   color: $color-primary;
   font-weight: $font-bold;
   line-height: 1.2;
+  max-width: 100%;
 }
 
 h1 {
@@ -82,11 +91,13 @@ p {
     100% - #{$container-padding * 2},
     #{$container-width}
   );
+  max-width: 100%;
   margin-inline: auto;
 }
 
 section {
   position: relative;
+  max-width: 100%;
 }
 
 // ========================================
@@ -99,6 +110,7 @@ section {
   justify-content: center;
   gap: 10px;
   padding: 14px 28px;
+  max-width: 100%;
   border: 2px solid transparent;
   border-radius: $radius-small;
   font-weight: $font-semibold;

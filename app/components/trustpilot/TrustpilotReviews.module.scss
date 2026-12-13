@@ -1,0 +1,321 @@
+
+.section {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 35px 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #ffffff;
+  box-sizing: border-box;
+  overflow-x: clip;
+}
+
+.card {
+  width: 100%;
+  max-width: 1180px;
+  min-width: 0;
+  min-height: 160px;
+  margin: 0 auto;
+  padding: 30px 40px;
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 20px;
+
+  box-sizing: border-box;
+  overflow: hidden;
+
+  background: #ffffff;
+  border: 1px solid #eaeaea;
+  border-radius: 12px;
+
+  color: #191919;
+  text-decoration: none;
+
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.035);
+
+  transition:
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+
+    .arrow {
+      transform: translate(4px, -3px);
+    }
+  }
+}
+
+/* COMPANY */
+
+.identity {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.company {
+  max-width: 100%;
+  font-size: 23px;
+  font-weight: 750;
+  letter-spacing: -0.7px;
+  color: #191919;
+  overflow-wrap: anywhere;
+}
+
+.subtitle {
+  max-width: 100%;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #777777;
+  overflow-wrap: anywhere;
+}
+
+/* RATING */
+
+.score {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+}
+
+.ratingRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 7px;
+  max-width: 100%;
+}
+
+.rating {
+  font-size: 49px;
+  line-height: 1;
+  font-weight: 750;
+  letter-spacing: -2px;
+  color: #191919;
+}
+
+.outOf {
+  font-size: 17px;
+  color: #777777;
+}
+
+.count {
+  max-width: 100%;
+  font-size: 13px;
+  color: #777777;
+  text-align: center;
+}
+
+.stars {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+
+  img {
+    display: block;
+    width: 175px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+}
+
+/* TRUSTPILOT */
+
+.trust {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 9px;
+}
+
+.trustpilotBrand {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  max-width: 100%;
+  font-size: 25px;
+  font-weight: 750;
+  letter-spacing: -0.7px;
+  color: #191919;
+}
+
+.logo {
+  width: 29px;
+  height: 29px;
+  flex-shrink: 0;
+  color: #00b67a;
+}
+
+.trustScore {
+  max-width: 100%;
+  font-size: 12px;
+  color: #777777;
+  text-align: right;
+
+  strong {
+    color: #191919;
+    font-weight: 700;
+  }
+}
+
+.visit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  max-width: 100%;
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 650;
+  color: #00a66c;
+}
+
+.arrow {
+  font-size: 17px;
+  transition: transform 0.25s ease;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .section {
+    padding: 28px 20px;
+  }
+
+  .card {
+    padding: 26px 22px;
+    gap: 12px;
+  }
+
+  .company {
+    font-size: 19px;
+  }
+
+  .rating {
+    font-size: 40px;
+  }
+
+  .trustpilotBrand {
+    font-size: 20px;
+  }
+
+  .trustScore,
+  .visit {
+    font-size: 11px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .section {
+    padding: 24px 16px;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: auto;
+    padding: 27px 18px;
+
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 25px;
+
+    text-align: center;
+  }
+
+  .identity {
+    align-items: center;
+    text-align: center;
+  }
+
+  .company {
+    font-size: 21px;
+  }
+
+  .subtitle {
+    font-size: 13px;
+  }
+
+  .score {
+    gap: 10px;
+  }
+
+  .rating {
+    font-size: 44px;
+  }
+
+  .trust {
+    align-items: center;
+  }
+
+  .trustpilotBrand {
+    justify-content: center;
+    font-size: 23px;
+  }
+
+  .trustScore {
+    text-align: center;
+  }
+
+  .visit {
+    justify-content: center;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 360px) {
+  .section {
+    padding: 20px 12px;
+  }
+
+  .card {
+    padding: 24px 14px;
+  }
+
+  .company {
+    font-size: 19px;
+  }
+
+  .rating {
+    font-size: 40px;
+  }
+
+  .trustpilotBrand {
+    font-size: 21px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .arrow {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+}

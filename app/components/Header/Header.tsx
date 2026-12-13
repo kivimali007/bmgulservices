@@ -15,30 +15,63 @@ import styles from "./Header.module.scss";
 
 const services = [
   {
-    label: "Gulvafslibning",
-    href: "/ydelser/gulvafslibning",
+    label: "Vi udfører",
+    href: "/ydelser/vi-udforer",
+    children: [
+      {
+        label: "Afslibning / Afhøvling",
+        href: "/ydelser/vi-udforer/afslibning-afhoevling",
+      },
+      {
+        label: "Slibning",
+        href: "/ydelser/vi-udforer/slibning",
+      },
+      {
+        label: "Letslibning",
+        href: "/ydelser/vi-udforer/letslibning",
+      },
+      {
+        label: "Malerarbejde",
+        href: "/ydelser/vi-udforer/malerarbejde",
+      },
+      {
+        label: "Erhvervspartner",
+        href: "/ydelser/vi-udforer/erhvervspartner",
+      },
+    ],
   },
   {
-    label: "Gulvafhøvling",
-    href: "/ydelser/gulvafhovling",
-  },
-  {
-    label: "Gulvbehandling",
-    href: "/ydelser/gulvbehandling",
-  },
-  {
-    label: "Trapper & træterrasser",
-    href: "/ydelser/trapper-traeterrasser",
-  },
-  {
-    label: "Øvrige ydelser",
-    href: "/ydelser/ovrige-ydelser",
+    label: "Efterbehandling",
+    href: "/ydelser/efterbehandling",
+    children: [
+      {
+        label: "Lakbehandling",
+        href: "/ydelser/efterbehandling/lakbehandling",
+      },
+      {
+        label: "Ludbehandling",
+        href: "/ydelser/efterbehandling/ludbehandling",
+      },
+      {
+        label: "Sæbebehandling",
+        href: "/ydelser/efterbehandling/saebehandling",
+      },
+      {
+        label: "Oliebehandling",
+        href: "/ydelser/efterbehandling/oliebehandling",
+      },
+      {
+        label: "Maling af trægulv",
+        href: "/ydelser/efterbehandling/maling-af-traegulv",
+      },
+    ],
   },
 ];
 
 const navigation = [
   { label: "Hjem", href: "/" },
   { label: "Vores arbejde", href: "/vores-arbejde" },
+  { label: "Priser", href: "/priser" },
   { label: "Om os", href: "/om-os" },
   { label: "Områder", href: "/omrader" },
 ];
@@ -46,10 +79,12 @@ const navigation = [
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [activeService, setActiveService] = useState<string | null>(null);
 
   const closeMobile = () => {
     setMobileOpen(false);
     setServicesOpen(false);
+    setActiveService(null);
   };
 
   return (
@@ -58,10 +93,7 @@ export default function Header() {
       <div className={styles.topBar}>
         <div className={styles.topBarInner}>
           <div className={styles.topBarLeft}>
-            <a
-              href="tel:+4552659452"
-              className={styles.topBarItem}
-            >
+            <a href="tel:+4552659452" className={styles.topBarItem}>
               <Phone size={15} />
               <span>+45 52 65 94 52</span>
             </a>
@@ -111,7 +143,10 @@ export default function Header() {
             <div
               className={styles.dropdown}
               onMouseEnter={() => setServicesOpen(true)}
-              onMouseLeave={() => setServicesOpen(false)}
+              onMouseLeave={() => {
+                setServicesOpen(false);
+                setActiveService(null);
+              }}
             >
               <button
                 type="button"
@@ -123,9 +158,7 @@ export default function Header() {
 
                 <ChevronDown
                   size={16}
-                  className={
-                    servicesOpen ? styles.chevronOpen : ""
-                  }
+                  className={servicesOpen ? styles.chevronOpen : ""}
                 />
               </button>
 
@@ -140,15 +173,43 @@ export default function Header() {
                 </div>
 
                 {services.map((service) => (
-                  <a
-                    key={service.href}
-                    href={service.href}
-                    className={styles.dropdownLink}
-                    onClick={() => setServicesOpen(false)}
+                  <div
+                    key={service.label}
+                    className={styles.submenuWrapper}
+                    onMouseEnter={() => setActiveService(service.label)}
+                    onMouseLeave={() => setActiveService(null)}
                   >
-                    <span>{service.label}</span>
-                    <ArrowUpRight size={17} />
-                  </a>
+                    <a
+                      href={service.href}
+                      className={`${styles.dropdownLink} ${styles.submenuTrigger}`}
+                    >
+                      <span>{service.label}</span>
+
+                      <ChevronDown
+                        size={16}
+                        className={styles.submenuArrow}
+                      />
+                    </a>
+
+                    <div
+                      className={`${styles.submenu} ${
+                        activeService === service.label
+                          ? styles.submenuOpen
+                          : ""
+                      }`}
+                    >
+                      {service.children.map((item) => (
+                        <a
+                          key={item.href}
+                          href={item.href}
+                          className={styles.submenuLink}
+                        >
+                          <span>{item.label}</span>
+                          <ArrowUpRight size={15} />
+                        </a>
+                      ))}
+                    </div>
+                  </div>
                 ))}
               </div>
             </div>
@@ -179,11 +240,7 @@ export default function Header() {
             aria-label={mobileOpen ? "Luk menu" : "Åbn menu"}
             aria-expanded={mobileOpen}
           >
-            {mobileOpen ? (
-              <X size={26} />
-            ) : (
-              <Menu size={26} />
-            )}
+            {mobileOpen ? <X size={26} /> : <Menu size={26} />}
           </button>
         </div>
       </div>
@@ -210,9 +267,7 @@ export default function Header() {
 
             <ChevronDown
               size={18}
-              className={
-                servicesOpen ? styles.chevronOpen : ""
-              }
+              className={servicesOpen ? styles.chevronOpen : ""}
             />
           </button>
 
@@ -222,13 +277,56 @@ export default function Header() {
             }`}
           >
             {services.map((service) => (
-              <a
-                key={service.href}
-                href={service.href}
-                onClick={closeMobile}
+              <div
+                key={service.label}
+                className={styles.mobileSubmenuGroup}
               >
-                {service.label}
-              </a>
+                <button
+                  type="button"
+                  className={styles.mobileSubmenuTrigger}
+                  onClick={() =>
+                    setActiveService(
+                      activeService === service.label
+                        ? null
+                        : service.label
+                    )
+                  }
+                  aria-expanded={activeService === service.label}
+                >
+                  <span>{service.label}</span>
+
+                  <ChevronDown
+                    size={17}
+                    className={
+                      activeService === service.label
+                        ? styles.chevronOpen
+                        : ""
+                    }
+                  />
+                </button>
+
+                <div
+                  className={`${styles.mobileSubmenu} ${
+                    activeService === service.label
+                      ? styles.mobileSubmenuOpen
+                      : ""
+                  }`}
+                >
+                  <a href={service.href} onClick={closeMobile}>
+                    Alle {service.label}
+                  </a>
+
+                  {service.children.map((item) => (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      onClick={closeMobile}
+                    >
+                      {item.label}
+                    </a>
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
 

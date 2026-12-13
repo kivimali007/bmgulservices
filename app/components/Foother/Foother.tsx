@@ -23,7 +23,7 @@ export default function Footer() {
             <p>
               BM Gulvservice tilbyder professionel
               gulvafslibning, gulvafhøvling og
-              gulvbehandling. Vi leverer kvalitet,
+              gulvbehandling. Vi leverer kvalitetsarbejde,
               godt håndværk og flotte resultater.
             </p>
 
@@ -33,22 +33,22 @@ export default function Footer() {
             </Link>
           </div>
 
-          {/* Quick Links */}
+          {/* Navigation */}
           <div className={styles.column}>
-            <h3>Quick Links</h3>
+            <h3>Hurtige links</h3>
 
             <ul className={styles.links}>
-              <li><Link href="/">› <span>Home</span></Link></li>
-              <li><Link href="/om-os">› <span>About Us</span></Link></li>
-              <li><Link href="/ydelser">› <span>Services</span></Link></li>
-              <li><Link href="/projekter">› <span>Projects</span></Link></li>
-              <li><Link href="/kontakt">› <span>Contact</span></Link></li>
+              <li><Link href="/">› <span>Hjem</span></Link></li>
+              <li><Link href="/om-os">› <span>Om os</span></Link></li>
+              <li><Link href="/ydelser">› <span>Ydelser</span></Link></li>
+              <li><Link href="/projekter">› <span>Projekter</span></Link></li>
+              <li><Link href="/kontakt">› <span>Kontakt</span></Link></li>
             </ul>
           </div>
 
           {/* Contact Info */}
           <div className={styles.column}>
-            <h3>Contact Info</h3>
+            <h3>Kontaktoplysninger</h3>
 
             <div className={styles.contactItem}>
               <span className={styles.contactIcon}>⌖</span>
@@ -66,18 +66,18 @@ export default function Footer() {
 
             <div className={styles.contactItem}>
               <span className={styles.contactIcon}>◷</span>
-              <p>Kontakt os for et tilbud</p>
+              <p>Kontakt os for et uforpligtende tilbud</p>
             </div>
           </div>
 
-          {/* Newsletter */}
+          {/* Contact CTA */}
           <div className={styles.newsletter}>
-            <h3>Get In Touch</h3>
+            <h3>Kontakt os</h3>
 
             <p>
               Har du brug for professionel
               gulvbehandling? Kontakt os i dag
-              og få et uforpligtende tilbud.
+              og få et gratis og uforpligtende tilbud.
             </p>
 
             <Link href="/kontakt" className={styles.newsletterButton}>
@@ -93,12 +93,12 @@ export default function Footer() {
       <div className={styles.bottom}>
         <div className={styles.bottomInner}>
           <p>
-            Professional Flooring Services | BM Gulvservice
+            Professionel gulvservice | BM Gulvservice
           </p>
 
           <p>
             © {new Date().getFullYear()} BM Gulvservice.
-            All rights reserved.
+            Alle rettigheder forbeholdes.
           </p>
         </div>
       </div>
